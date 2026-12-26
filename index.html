@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Pratham Waghela | Mechanisms and robot hardware</title>
+<meta property="og:title" content="Pratham Waghela | Mechanisms and robot hardware">
+<meta property="og:description" content="A motorcycle gearbox that shifts itself, an engine rebuild, a handheld reader and robot force control.">
+<meta property="og:image" content="https://prwaghela1.github.io/rig.jpg">
+<meta property="og:url" content="https://prwaghela1.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101418'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='19' fill='white' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Mechanisms and robot hardware by Pratham Waghela: a self-shifting motorcycle gearbox, an engine rebuild, a handheld reader and robot force control.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--ink:#101418;--mut:#4a555f;--blue:#1c95f3;--deep:#0a5da6;--red:#a80f3c;--line:#d5dbe0}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Barlow,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,48px)}h3{font-size:23px;margin-bottom:6px}
+p{margin:0 0 14px;max-width:66ch}a{color:var(--deep);text-underline-offset:3px}a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+img,video{display:block;width:100%;height:auto}video{background:#000}
+.band{padding:clamp(36px,5vw,72px) max(5vw,18px)}.in{max-width:1200px;margin:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.meta{color:var(--mut);margin:8px 0 20px}.cap{max-width:90ch;font-size:14.5px;color:var(--mut);margin:8px 0 0}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;padding:14px max(5vw,18px);font-weight:500}nav a{color:var(--ink);text-decoration:none;padding:8px 0}nav a:hover{text-decoration:underline}nav b{margin-right:auto;padding:8px 0}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:center;padding:12px max(5vw,18px) 44px;max-width:1360px;margin:auto}
+.hero h1{font-size:clamp(38px,5vw,60px)}.hero p{font-size:19px;margin:18px 0}
+.go{display:inline-block;background:var(--ink);color:#fff;padding:12px 20px;text-decoration:none;font-weight:600}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.hero img{order:-1}}
+</style>
+<nav><b>Pratham Waghela</b><a href="#shifter">Gear shifter</a><a href="#bike">Engine rebuild</a><a href="#rsvpal">RSV-Pal</a><a href="#force">Force control</a><a href="#more">More work</a><a href="#contact">Contact</a></nav>
+<header class="hero"><div>
+<h1>I build mechanisms and stay with them until they work.</h1>
+<p>I'm a robotics master's student at Stevens Institute of Technology, graduating in May 2027. This is a motorcycle engine that changes its own gears. My team and I made it do that.</p>
+<a class="go" href="#shifter">Watch it shift</a></div>
+<img src="rig.jpg" width="950" height="560" alt="Bench rig: a blue motorcycle engine on a black board with servos, a speed sensor and a controller"></header>
+
+<style>
+#shifter{background:var(--blue)}#shifter .meta,#shifter .cap{color:#06233c}
+.steps{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+.steps li{background:var(--ink);color:#fff;padding:16px 16px 18px;line-height:1.35}.steps b{display:block;font:700 22px/1.1 "Barlow Semi Condensed",Arial,sans-serif;margin-bottom:6px}
+.steps li:nth-child(3),.steps li:nth-child(4){background:#fff;color:var(--ink)}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="shifter"><div class="in">
+<h2>A motorcycle gearbox that shifts itself</h2>
+<p class="meta">Bachelor's final-year project, Terna Engineering College, Mumbai. Team of 4. About three months from buying the engine to the final demo, finished in 2025. <a href="https://github.com/prwaghela1/automatic-gear-shifter" style="color:inherit">More on GitHub</a></p>
+<video src="gear.mp4" poster="gear-poster.jpg" width="1280" height="720" autoplay muted loop playsinline controls aria-label="Video of the gear shifter rig running"></video>
+<p class="cap">The rig running in April 2025. No sound. A power drill turns the 125 cc engine, so its trigger acts as the throttle.</p>
+<ol class="steps"><li><b>Speed up</b>The drill spins the engine faster.</li><li><b>Sense</b>Two sensors track engine speed and output speed.</li><li><b>Cut power</b>At a set engine speed, a relay switches the drill off.</li><li><b>Shift</b>One servo works the clutch, then another moves the gear lever.</li><li><b>Drive on</b>The drill gets its power back.</li></ol>
+</div></section>
+
+<style>
+.rig{position:relative;max-width:540px}.rig svg{display:block;width:100%;height:auto}.rig .h{stroke:#fff;stroke-width:6}.rig .l{stroke:var(--ink);stroke-width:2.5}.rig circle{fill:#fff;stroke:var(--ink);stroke-width:2.5}.rig text{fill:var(--ink);font:600 28px Barlow,Arial,sans-serif;text-anchor:middle}
+.key{columns:2;list-style-position:inside;padding:0;margin:14px 0 0}.key li{break-inside:avoid;margin-bottom:4px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}.trio figure{margin:0}.trio img{aspect-ratio:19/14;object-fit:cover}.trio figcaption{margin-top:10px}.trio b{display:block}
+@media(max-width:600px){.trio{grid-template-columns:minmax(0,1fr)}.key{columns:1}}
+</style>
+<section class="band"><div class="in"><div class="two"><div>
+<h3>What I did</h3>
+<p>I took the engine apart piece by piece and removed the cylinder head, so the piston could be seen from the open end. One sensor points at the piston to read engine speed, which is what triggers each shift. A second one at the output shaft reads how fast the vehicle would be going.</p>
+<p>I built all of the mechanical hardware by hand, mostly from spare metal parts. There was no CAD and no 3D printing. I chose and mounted the servos and both sensors, and wired them to the ESP32 controller.</p>
+<p>My teammates wrote most of the code. I helped tune it.</p>
+<h3>What didn't work</h3>
+<p>We weren't allowed to use fuel, so we needed another way to turn the engine. A sewing-machine motor on a 1:2 pulley failed. Then we tried welding the motor to the shaft, but the two would not line up. In the end we clamped a power drill onto the input shaft.</p>
+<p>For the gear lever we tried several servos and a rack and pinion. A servo pushing directly on the lever worked best.</p>
+<h3>The hard part</h3>
+<p>The power cut, the clutch and the shift have to happen in the right order within a very short time. At first they fired at random moments. We calibrated the sensors and kept retuning until every step ran in sequence.</p>
+<h3>Result</h3>
+<p>In the final demo it went up and down through all five gears by itself. I was also first author of our review paper on automatic motorcycle shifters, presented at ICERI-2025.</p>
+</div><div>
+<div class="rig"><svg viewBox="-75 -8 750 836" role="img" aria-label="The rig from above. Lines lead to its six main parts, listed below."><image href="top.jpg" width="600" height="820"/>
+<path class="h" d="M-42 160 L58 220"/><path class="l" d="M-42 160 L58 220"/><circle cx="-42" cy="160" r="24"/><text x="-42" y="170">1</text>
+<path class="h" d="M646 235 L484 341"/><path class="l" d="M646 235 L484 341"/><circle cx="646" cy="235" r="24"/><text x="646" y="245">2</text>
+<path class="h" d="M190 26 L338 42"/><path class="l" d="M190 26 L338 42"/><circle cx="190" cy="26" r="24"/><text x="190" y="36">3</text>
+<path class="h" d="M648 452 L588 385"/><path class="l" d="M648 452 L588 385"/><circle cx="648" cy="452" r="24"/><text x="648" y="462">4</text>
+<path class="h" d="M646 560 L530 574"/><path class="l" d="M646 560 L530 574"/><circle cx="646" cy="560" r="24"/><text x="646" y="570">5</text>
+<path class="h" d="M646 672 L544 664"/><path class="l" d="M646 672 L544 664"/><circle cx="646" cy="672" r="24"/><text x="646" y="682">6</text></svg></div>
+<ol class="key"><li>Engine speed sensor, facing the piston</li><li>Output speed sensor</li><li>Clutch servo</li><li>Gear lever servo unit</li><li>ESP32 controller</li><li>Relay that cuts the drill</li></ol></div></div>
+<div class="trio"><figure><img src="c1.jpg" alt="Clutch servo bolted to a bent metal bracket on the engine" loading="lazy"><figcaption><b>Clutch servo mount</b>Bent and bolted plate on top of the engine.</figcaption></figure><figure><img src="c2.jpg" alt="Cylindrical sensor held by a blue L-shaped bracket" loading="lazy"><figcaption><b>Output sensor bracket</b>Holds the sensor just above the shaft.</figcaption></figure><figure><img src="c3.jpg" alt="Servo unit clamped between plates beside the gear lever" loading="lazy"><figcaption><b>Gear lever unit</b>Clamped between plates, right at the lever.</figcaption></figure></div>
+</div></section>
+
+<style>#bike{background:var(--ink);color:#fff}#bike .meta,#bike .cap{color:#b9c4cd}#bike .trio{margin-top:28px}#bike .trio img{aspect-ratio:4/5}</style>
+<section class="band" id="bike"><div class="in">
+<h2>Rebuilding my own motorcycle engine</h2>
+<p class="meta">2019 Royal Enfield Interceptor 650. Rebuilt with a mechanic friend after it seized, September 2024. <a href="https://github.com/prwaghela1/motorcycle-engine-rebuild" style="color:inherit">More on GitHub</a></p>
+<div class="two"><div>
+<img src="b1.jpg" width="1100" height="1467" alt="Crankshaft on a workshop floor next to an open crankcase with gears inside, surrounded by tools" loading="lazy">
+<p class="cap">The crankshaft is out. The gearbox is still sitting in the open crankcase.</p></div><div>
+<p>The 648 cc engine seized and had to be rebuilt, so we took it out and opened it completely. We replaced the pistons, connecting rod, bearings and O-rings, then built it back up. It ran perfectly afterwards.</p>
+<video src="gears.mp4" poster="gears-poster.jpg" width="960" height="720" muted loop playsinline controls preload="metadata" aria-label="Video of the gearbox shafts being turned by hand"></video>
+<p class="cap">Turning the gears by hand. No sound.</p>
+<h3 style="margin-top:26px">The hazard lights</h3>
+<p>The add-on hazard lights drowned out my turn signals. I added diodes and resistors so that a turn signal switches the hazards off. They come back five seconds after it stops.</p>
+</div></div>
+<div class="trio"><figure><img src="b2.jpg" alt="Slotted black drum and three metal forks inside the crankcase" loading="lazy"><figcaption><b>Shift drum and forks</b>The drum turns and the forks slide the gears.</figcaption></figure><figure><img src="b3.jpg" alt="Two shafts of gears sitting in the crankcase" loading="lazy"><figcaption><b>Gearbox in place</b>Both gear shafts back in the crankcase.</figcaption></figure><figure><img src="b4.jpg" alt="Cylinder head with eight valve springs" loading="lazy"><figcaption><b>Cylinder head</b>Two cylinders, four valves each.</figcaption></figure></div>
+</div></section>
+
+<style>#rsvpal{background:var(--red);color:#fff}#rsvpal .meta,#rsvpal .cap{color:#ffdce6}</style>
+<section class="band" id="rsvpal"><div class="in">
+<h2>RSV-Pal, a reader that holds the words still</h2>
+<p class="meta">Mechatronics course project, Stevens. Team of 4, fall 2026. <a href="https://github.com/prwaghela1/rsv-pal" style="color:inherit">Code on GitHub</a></p>
+<div class="two"><div>
+<video src="rsvpal.mp4" poster="rsv-poster.jpg" width="960" height="540" muted loop playsinline controls preload="metadata" aria-label="Video of RSV-Pal being used"></video>
+<p class="cap">The menus, the library and a story playing at 475 words per minute. No sound. My teammates designed the case.</p></div><div>
+<p>It shows text one word at a time at one fixed point, so your eyes don't have to scan crowded lines. It is meant for people who find normal reading tiring.</p>
+<h3>What I did</h3>
+<p>I wrote all of the C++ firmware on an Arduino UNO R4 WiFi: the word display at 100 to 600 words per minute, the menus and the saved reading position. I also connected the screen, knob, light sensor and servo to it.</p>
+<h3>The bug I'm proudest of fixing</h3>
+<p>The screen flickered and showed broken text. I tested each part alone and found the cause: the signal that dimmed the backlight. I left the backlight fully on and dimmed the colors in software instead, and the flicker was gone.</p></div></div>
+</div></section>
+
+<section class="band" id="force"><div class="in">
+<h2>Pressing evenly on a surface the robot can't see</h2>
+<p class="meta">Robot Manipulators course project, Stevens. Solo, in simulation, fall 2026.</p>
+<video src="force.mp4" poster="force-poster.jpg" width="1920" height="760" muted loop playsinline controls preload="metadata" aria-label="Simulation of a robot sliding on a slope"></video>
+<p class="cap">Left: the robot has the wrong surface angle and its force drifts. Right: it knows the true angle.</p>
+<style>.bars{margin:6px 0 20px}.bars div{display:grid;grid-template-columns:150px minmax(0,1fr) 70px;gap:12px;align-items:center;margin:8px 0}.bars s{display:block;height:26px;background:#9aa6b0;text-decoration:none}.bars .me s{background:var(--blue)}.bars b{white-space:nowrap}@media(max-width:480px){.bars div{grid-template-columns:104px minmax(0,1fr) 58px}}</style>
+<div class="two" style="margin-top:32px"><div>
+<p>A robot that wipes or polishes has to press with a steady force, and for that it needs the angle of the surface. I built the simulation in MATLAB and Simulink and compared four ways to work out the angle while sliding. One is my own: an extended Kalman filter that estimates the angle and the friction together.</p>
+<h3>Force error at 0.63 m/s</h3>
+<div class="bars"><div><span>Angle wrong by 35°</span><s style="width:100%"></s><b>5.4 N</b></div><div class="me"><span>My filter</span><s style="width:2%"></s><b>0.11 N</b></div></div>
+<h3>Where it isn't the best</h3>
+<p>Above about 0.1 m/s a simpler method based on velocity does better. But that method breaks down near 0.06 m/s, and mine stayed at or below 0.60 N at every speed and in every run I tested.</p>
+</div><div><img src="sweep.png" width="1501" height="939" alt="Line chart of force error against sliding speed for five methods" loading="lazy"><p class="cap">Force error at seven speeds. Mine is the purple line. Both axes are logarithmic, and lower is better.</p></div></div>
+</div></section>
+
+<style>#more{background:#eceff1}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}@media(max-width:860px){.three{grid-template-columns:minmax(0,1fr);gap:20px}}</style>
+<section class="band" id="more"><div class="in"><h2 style="margin-bottom:28px">More work</h2><div class="three"><div>
+<h3>A small camera drone</h3>
+<p>For our third-year project, four of us built a small quadcopter with a Wi-Fi camera. I chose the frame, put it together, and fitted and wired the motors. It flew. <a href="https://github.com/prwaghela1/small-camera-drone" style="color:inherit">See the parts</a></p></div><div>
+<h3>An app that a real team uses</h3>
+<p>Stevens' classroom team checked rooms with an Excel workbook. I built and launched a phone app that replaced it. It covers 73 classrooms: who checks which room and when, problems with photos, and a review page for the supervisor. The team has used it since August 2026.</p></div><div>
+<h3>Bringing a used 3D printer back to life</h3>
+<p>I bought a second-hand MakerBot Replicator+. A 20-square test print showed that the front of the bed was low, so I leveled it. Then I tuned hole and shaft sizes until printed parts fit 608 bearings.</p></div></div>
+<p style="margin-top:28px;max-width:90ch"><b>In the workshop:</b> lathe, drill press, CNC machine, arc welding, soldering, 3D printing and laser cutting. <b>On the computer:</b> SolidWorks, AutoCAD, MATLAB and Simulink, C++ and Python.</p></div></section>
+
+<style>#contact{background:var(--ink);color:#fff}#contact a{color:#fff}#contact p{font-size:19px}.links{display:flex;flex-wrap:wrap;gap:8px 32px;font-weight:600;font-size:19px}.links a{padding:8px 0}</style>
+<footer class="band" id="contact"><div class="in"><h2>Building a robot?</h2>
+<p style="margin:14px 0 18px">I'm looking for a full-time mechanical, mechatronics or robot hardware role from June 2027, anywhere in the US. Mechanisms are the work I enjoy most.</p>
+<div class="links"><a href="mailto:prwaghela1@gmail.com">prwaghela1@gmail.com</a><a href="https://linkedin.com/in/pratham-waghela">LinkedIn</a><a href="https://github.com/prwaghela1">GitHub</a></div></div></footer>
+<script>{if(matchMedia('(prefers-reduced-motion:reduce)').matches){const v=document.querySelector('video');v.removeAttribute('autoplay');v.pause()}}</script>
+</body></html>
