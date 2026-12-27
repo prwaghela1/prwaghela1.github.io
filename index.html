@@ -46,10 +46,10 @@ nav{display:flex;flex-wrap:wrap;gap:4px 22px;padding:14px max(5vw,18px);font-wei
 </style>
 <section class="band" id="shifter"><div class="in">
 <h2>A motorcycle gearbox that shifts itself</h2>
-<p class="meta">Bachelor's final-year project, Terna Engineering College, Mumbai. Team of 4. About three months from buying the engine to the final demo, finished in 2025. <a href="https://github.com/prwaghela1/automatic-gear-shifter" style="color:inherit">More on GitHub</a></p>
+<p class="meta">Bachelor's final-year project, Terna Engineering College, Mumbai. Team of 4, January to April 2025. <a href="https://github.com/prwaghela1/automatic-gear-shifter" style="color:inherit">Code and more on GitHub</a></p>
 <video src="gear.mp4" poster="gear-poster.jpg" width="1280" height="720" autoplay muted loop playsinline controls aria-label="Video of the gear shifter rig running"></video>
-<p class="cap">The rig running in April 2025. No sound. A power drill turns the 125 cc engine, so its trigger acts as the throttle.</p>
-<ol class="steps"><li><b>Speed up</b>The drill spins the engine faster.</li><li><b>Sense</b>Two sensors track engine speed and output speed.</li><li><b>Cut power</b>At a set engine speed, a relay switches the drill off.</li><li><b>Shift</b>One servo works the clutch, then another moves the gear lever.</li><li><b>Drive on</b>The drill gets its power back.</li></ol>
+<p class="cap">The rig running in April 2025. No sound. A power drill turns the 97.2 cc Hero Honda engine, so its trigger acts as the throttle.</p>
+<ol class="steps"><li><b>Speed up</b>The drill spins the engine faster.</li><li><b>Sense</b>Two sensors track engine speed and output speed.</li><li><b>Cut power</b>Above 2,000 rpm or below 1,000, a relay switches the drill off.</li><li><b>Shift</b>One servo works the clutch and another moves the gear lever.</li><li><b>Drive on</b>The drill gets its power back.</li></ol>
 </div></section>
 
 <style>
@@ -64,12 +64,14 @@ nav{display:flex;flex-wrap:wrap;gap:4px 22px;padding:14px max(5vw,18px);font-wei
 <p>I built all of the mechanical hardware by hand, mostly from spare metal parts. There was no CAD and no 3D printing. I chose and mounted the servos and both sensors, and wired them to the ESP32 controller.</p>
 <p>My teammates wrote most of the code. I helped tune it.</p>
 <h3>What didn't work</h3>
-<p>We weren't allowed to use fuel, so we needed another way to turn the engine. A sewing-machine motor on a 1:2 pulley failed. Then we tried welding the motor to the shaft, but the two would not line up. In the end we clamped a power drill onto the input shaft.</p>
-<p>For the gear lever we tried several servos and a rack and pinion. A servo pushing directly on the lever worked best.</p>
+<p>We weren't allowed to use fuel, so we needed another way to turn the engine. A sewing-machine motor with a belt spun it, but we had to give that up. Then we tried welding the motor to the shaft, but the two would not line up. In the end we clamped a power drill onto the input shaft.</p>
+<video src="belt.mp4" poster="belt-poster.jpg" width="960" height="540" muted loop playsinline controls preload="metadata" aria-label="Video of a red sewing-machine motor spinning the engine with a belt"></video>
+<p class="cap" style="margin-bottom:18px">The belt drive test, April 2025. No sound.</p>
+<p>For the gear lever we tried a solenoid, several servos and a rack and pinion. A servo pushing directly on the lever worked best.</p>
 <h3>The hard part</h3>
-<p>The power cut, the clutch and the shift have to happen in the right order within a very short time. At first they fired at random moments. We calibrated the sensors and kept retuning until every step ran in sequence.</p>
+<p>The power cut, the clutch and the lever have to work together within 1.4 seconds. At first they fired at random moments. We calibrated the sensors and kept retuning until every step worked together.</p>
 <h3>Result</h3>
-<p>In the final demo it went up and down through all five gears by itself. I was also first author of our review paper on automatic motorcycle shifters, presented at ICERI-2025.</p>
+<p>In the final demo it went up and down through all four gears by itself. At 1,700 rpm in, we measured 210, 380, 545 and 705 rpm out, one speed for each gear. I was also first author of our review paper on automatic motorcycle shifters, presented at ICERI-2025.</p>
 </div><div>
 <div class="rig"><svg viewBox="-75 -8 750 836" role="img" aria-label="The rig from above. Lines lead to its six main parts, listed below."><image href="top.jpg" width="600" height="820"/>
 <path class="h" d="M-42 160 L58 220"/><path class="l" d="M-42 160 L58 220"/><circle cx="-42" cy="160" r="24"/><text x="-42" y="170">1</text>
